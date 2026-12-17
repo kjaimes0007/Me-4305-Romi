@@ -156,19 +156,24 @@ footer {
     and relevant code excerpts.</p>
 
     <h3>Code Structure</h3>
-    <p>TaskTrack controls the order of operations, so that Romi can complete the track 
-        successfully. If the track were different, the order of states and motions in 
-        TaskTrack would change. It is responsible for planning all motion, including 
-        initializing the lane change, enabling line following, setting encoder motion 
-        distances, and setting in-place pivot angles. States and substates continue when 
-        end conditions are met, and the TaskTrack is meant to run through once per run on 
-        the track. TaskLine is called when line following is required, such as the beginning 
-        of the lane change or during the slalom. Once the end condition is met, control will 
-        be given back to TaskTrack for the next step. TaskIMU does all the motions requiring 
-        heading, including the lane change, in-place pivot turns, and completing the loop. Encoder 
-        motion is also in TaskIMU, even though it does not require heading, so a better name would 
-        probably be TaskMotion. TaskMotor controls the motor speeds and includes PI control for accurate 
-        speed.</p>
+    <h4>TaskLine</h4>
+    <p>TaskLine manages line following using feedback
+    from the reflectance sensor array. Control returns
+    to TaskTrack when the maneuver's completion
+    condition is reached.</p>
+
+    <h4>TaskIMU</h4>
+    <p>TaskIMU manages heading-based maneuvers, including
+    lane changes, in-place pivot turns, and loop
+    navigation. Encoder-based motion is also managed
+    within this task.</p>
+
+    <h4>TaskMotor</h4>
+    <p>TaskMotor regulates wheel speeds using proportional
+    and integral (PI) feedback control to reduce the
+    difference between commanded and measured motor
+    speeds.</p>
+
 </section>
 
 <section id="results">

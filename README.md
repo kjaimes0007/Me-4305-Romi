@@ -238,7 +238,9 @@ Line reacquisition following wall contact, reverse
 motion, and pivot turns presented an additional
 navigation challenge. Small position and heading
 errors could prevent the reflectance sensor array
-from detecting the intended line.
+from detecting the intended line. In addition, low batteries can greatly affect the behavior of the line sensor. Verify that batteries are charged when the line sensing seems inconsistent.
+
+Encoder motion and in-place pivots were smooth. However, they stopped and started agressively, leading to some wheel slip. This wheel slip would accumulate into positional error and the headings would not be precise relative to the initial heading. 
 
 Reliable integration of the individual maneuvers
 into a continuous autonomous track sequence remained

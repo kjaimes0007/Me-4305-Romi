@@ -401,6 +401,67 @@ header::before {
         display: inline;
     }
 }
+/* Decorative Romi Tire Tracks */
+
+.tire-accent {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.tire-accent::after {
+    content: "";
+    position: absolute;
+    top: -35px;
+    right: 20px;
+    width: 64px;
+    height: 190px;
+
+    background:
+        repeating-linear-gradient(
+            135deg, #64836b 0 3px,
+            transparent 3px 9px
+        ) 0 0 / 8px 100%,
+
+        repeating-linear-gradient(
+            45deg, #64836b 0 3px,
+            transparent 3px 9px
+        ) 8px 0 / 8px 100%,
+
+        repeating-linear-gradient(
+            135deg, #64836b 0 3px,
+            transparent 3px 9px
+        ) 48px 0 / 8px 100%,
+
+        repeating-linear-gradient(
+            45deg, #64836b 0 3px,
+            transparent 3px 9px
+        ) 56px 0 / 8px 100%;
+
+    background-repeat: no-repeat;
+    transform: rotate(35deg);
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
+
+    mask-image: linear-gradient(
+        to bottom, black 20%, transparent 100%
+    );
+}
+
+/* Alternative bottom-left tire tracks */
+
+.tire-accent-left::after {
+    top: auto;
+    right: auto;
+    bottom: -45px;
+    left: 15px;
+    transform: rotate(-35deg);
+
+    mask-image: linear-gradient(
+        to top, black 20%, transparent 100%
+    );
+}
 </style>
 </head>
 
@@ -1120,7 +1181,7 @@ margin:20px 0; text-align:left;">
 </section>
 
 
-<section id="videos">
+<section id="videos" class="tire-accent">
 
     <h2>Demonstration Videos</h2>
 
@@ -1196,8 +1257,7 @@ of the overall system.</p>
 </section>
 
 
-<section id="conclusion">
-
+<section id="conclusion" class="tire-accent">
     <h2>Conclusion</h2>
 
      <p>The Romi project integrated mechanical systems,

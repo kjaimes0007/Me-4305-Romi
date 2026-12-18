@@ -769,6 +769,13 @@ self.right_velocity.put(right_rad)</code></pre>
         shared variables, priorities, and periods.
     </figcaption>
     </figure>
+    <p>The software uses a cooperative task scheduler to
+    coordinate seven individual tasks. Shared variables
+    allow communication between navigation, sensor
+    processing, and motor control tasks. TaskTrack
+    determines the sequence of maneuvers, while TaskLine
+    and TaskIMU generate wheel-speed requests based on
+    sensor feedback and navigation requirements.</p>
 
     <figure>
     <img src="images/romi_feedback_control.png"
@@ -780,7 +787,14 @@ self.right_velocity.put(right_rad)</code></pre>
         closed-loop wheel-speed control.
     </figcaption>
     </figure>
-
+    <p>TaskBump operates at the highest priority with a
+    period of 5 ms to provide frequent obstacle detection.
+    The left and right motor tasks operate at a scheduled
+    period of 10 ms, while the navigation tasks operate
+    at 20 ms. Different priorities and periods allow
+    time-sensitive operations to receive scheduling
+    priority.</p>
+    
     <h3>Code Structure</h3>
 
     <h4>TaskTrack</h4>

@@ -297,6 +297,67 @@ footer {
     pre code {
         font-size: 12px;
     }
+    
+/* Engineering blueprint background */
+#strategy {
+    background-color: #f7f9f5;
+
+    background-image:
+        linear-gradient(
+            rgba(80, 115, 85, 0.09) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(80, 115, 85, 0.09) 1px,
+            transparent 1px
+        );
+
+    background-size: 22px 22px;
+    position: relative;
+}
+
+/* Keep the navigation table readable */
+#strategy table {
+    background: #ffffff;
+    border-radius: 8px;
+    position: relative;
+}
+
+/* Subtle technical drawing detail */
+#strategy::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 110px;
+    height: 110px;
+
+    border: 1px dashed rgba(53, 78, 64, 0.16);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 33%,
+            rgba(53, 78, 64, 0.10) 34%,
+            transparent 35%
+        );
+
+    pointer-events: none;
+}
+
+#strategy > * {
+    position: relative;
+}
+
+@media (max-width: 600px) {
+    #strategy::before {
+        width: 65px;
+        height: 65px;
+    }
+}
+
 }
 </style>
 </head>

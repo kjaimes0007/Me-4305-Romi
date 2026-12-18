@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ME 4305 | Romi Robot</title>
 
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
@@ -16,7 +15,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 120px;
 }
 
 body {
@@ -149,11 +148,32 @@ figure {
     margin: 25px 0;
 }
 
+figure img {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: 500px;
+}
+
 figcaption {
     color: #687167;
     font-size: 14px;
     text-align: center;
     margin-top: 12px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.photo-grid figure {
+    margin: 15px 0;
+}
+
+.track-image img {
+    max-width: 750px;
 }
 
 table {
@@ -180,17 +200,42 @@ tr:nth-child(even) {
     background: #f4f6f1;
 }
 
+.equation {
+    background: #f0f3ed;
+    border-left: 3px solid #354e40;
+    padding: 16px;
+    margin: 18px 0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #354e40;
+    line-height: 1.8;
+    overflow-x: auto;
+    border-radius: 4px;
+}
+
 pre {
-    background: #f0f2ed;
+    background: #edf1eb;
     padding: 20px;
+    margin: 20px 0;
     border-radius: 8px;
     overflow-x: auto;
     border-left: 3px solid #354e40;
+    white-space: pre;
+    line-height: 1.5;
 }
 
 code {
-    font-family: Consolas, monospace;
+    font-family: Consolas, 'Courier New', monospace;
     font-size: 14px;
+}
+
+pre code {
+    display: block;
+    line-height: 1.5;
+    font-size: 14px;
+    white-space: pre;
+    color: #26352b;
 }
 
 a {
@@ -240,19 +285,20 @@ footer {
         padding: 8px;
     }
 
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
     .equation {
-    background: #f0f3ed;
-    border-left: 3px solid #354e40;
-    padding: 16px;
-    margin: 18px 0;
-    text-align: center;
-    font-family: Georgia, serif;
-    font-size: 20px;
-    color: #354e40;
-}
+        font-size: 17px;
+        padding: 12px;
+    }
+
+    pre code {
+        font-size: 12px;
+    }
 }
 </style>
-
 </head>
 
 <body>
@@ -261,7 +307,9 @@ footer {
     <h1>Autonomous Romi Robot</h1>
     <p>ME 4305 – Mechatronics II | Fall 2026</p>
     <p>Katherine Jaimes</p>
-    <a class="button" href="https://github.com/kjaimes0007/Me-4305-Romi">
+
+    <a class="button"
+       href="https://github.com/kjaimes0007/Me-4305-Romi">
         GitHub Project Repository
     </a>
 </header>
@@ -273,160 +321,201 @@ footer {
     <a href="#implementation">Implementation</a>
     <a href="#results">Results</a>
     <a href="#videos">Videos</a>
+    <a href="#limitations">Limitations</a>
 </nav>
 
 <main>
 
 <section id="overview">
+
     <h2>Project Overview</h2>
+
     <p>The objective of this project is to develop
     an autonomous mobile robot capable of navigating
     a designated game track using sensors, feedback
     control, and programmed maneuver sequences.</p>
-    
-    <img src="images/Romi.jpg"
-     alt="Romi Robot"
-     style="width:100%; max-width:500px; display:block; margin:auto; border-radius:8px;">
 
-    <p style="text-align:center;">
-        Figure 1. Autonomous Romi robot.
-    </p>
+    <div class="photo-grid">
 
-    <img src="images/Romi - Overhead.jpg"
-     alt="Romi Robot Overhead View"
-     style="width:100%; max-width:500px; display:block; margin:auto; border-radius:8px;">
+        <figure>
+            <img src="images/Romi.jpg"
+                 alt="Autonomous Romi robot">
+            <figcaption>
+                Figure 1. Autonomous Romi robot.
+            </figcaption>
+        </figure>
 
-    <p style="text-align:center;">
-        Figure 2. Overhead view of Romi robot.
-    </p>
+        <figure>
+            <img src="images/Romi - Overhead.jpg"
+                 alt="Overhead view of Romi">
+            <figcaption>
+                Figure 2. Overhead view of Romi robot.
+            </figcaption>
+        </figure>
 
-    <img src="images/game-track.png"
-     alt="Game track"
-     style="width:100%; max-width:500px; display:block; margin:auto; border-radius:8px;">
+    </div>
 
-    <p style="text-align:center;">
-    Figure 3. Game track.
-    </p>
-    
+    <figure class="track-image">
+        <img src="images/game-track.png"
+             alt="Final project game track">
+        <figcaption>
+            Figure 3. Final project game track.
+        </figcaption>
+    </figure>
+
 </section>
 
+
 <section id="strategy">
+
     <h2>Track Navigation Strategy</h2>
-    <p>Every movement in this track can be classified as a lane change, encoder motion, 
-        in-place pivot turn, or line following. Romi will move to the next maneuver once 
-        one is completed, when the black line is found or lost, or when the bump sensor is 
-        activated.</p>
 
     <p>Romi's navigation strategy divides the track
-    into individual maneuvers consisting of line
-    following, lane changes, encoder-based motion,
-    and in-place pivot turns.</p>
+    into individual maneuvers consisting of lane
+    changes, line following, encoder-based forward
+    and reverse motion, and in-place pivot turns.
+    Transitions between maneuvers depend on sensor
+    feedback and predefined completion conditions.</p>
 
     <h3>Checkpoint Navigation Plan</h3>
 
-    <table style="width:100%; border-collapse:collapse;"
-           border="1" cellpadding="10">
-        <tr style="background:#17324d; color:white;">
+    <table>
+        <tr>
             <th>Checkpoints</th>
             <th>Method of Approach</th>
         </tr>
         <tr>
-            <td>CP 0-1</td>
-            <td>Line Following, Lane Change</td>
+            <td>CP 0–1</td>
+            <td>Line following, lane change</td>
         </tr>
         <tr>
-            <td>CP 1-2</td>
-            <td>Line Following</td>
+            <td>CP 1–2</td>
+            <td>Line following</td>
         </tr>
         <tr>
-            <td>CP 2-3</td>
-            <td>Line Following, IMU, Encoders,
-                Bumper Sensors</td>
+            <td>CP 2–3</td>
+            <td>Line following, IMU, encoders,
+            bumper sensors</td>
         </tr>
         <tr>
-            <td>CP 3-4</td>
-            <td>Line Following, IMU</td>
+            <td>CP 3–4</td>
+            <td>Line following, IMU</td>
         </tr>
         <tr>
-            <td>CP 4-5</td>
-            <td>Line Following, IMU, Encoders</td>
+            <td>CP 4–5</td>
+            <td>Line following, IMU, encoders</td>
         </tr>
         <tr>
-            <td>CP 5-6</td>
-            <td>Line Following</td>
+            <td>CP 5–6</td>
+            <td>Line following</td>
         </tr>
         <tr>
-            <td>CP 6-7</td>
-            <td>Line Following</td>
+            <td>CP 6–7</td>
+            <td>Line following</td>
         </tr>
         <tr>
-            <td>CP 7-8</td>
-            <td>Encoder-Based Motion</td>
+            <td>CP 7–8</td>
+            <td>Encoder-based motion</td>
         </tr>
     </table>
 
     <h3>Maneuver Transition Conditions</h3>
+
     <p>Transitions between maneuvers are governed
     by the following planned completion conditions:</p>
 
     <ul>
         <li>Detection of an entirely black surface</li>
-        <li>Detection of an entirely white surface</li>
+        <li>Loss of the detected black line</li>
         <li>Specified IMU heading reached</li>
-        <li>Required encoder count reached</li>
+        <li>Required encoder displacement reached</li>
         <li>Button or bumper sensor activation</li>
     </ul>
+
 </section>
+
 
 <section id="hardware">
+
     <h2>Hardware and Sensors</h2>
+
     <ul>
-        <li>Pololu Romi chassis kit</li>
-        <li>STM32 Nucleo-L476RG microcontroller</li>
-        <li>DC motors and encoders</li>
-        <li>Reflectance line sensor array</li>
-        <li>Inertial measurement unit (IMU)</li>
-        <li>Left and right bumper switch assembly</li>
+        <li><strong>Pololu Romi chassis kit:</strong>
+        Mechanical platform supporting the motors,
+        sensors, and electronics.</li>
+
+        <li><strong>STM32 Nucleo-L476RG:</strong>
+        Microcontroller responsible for program
+        execution and sensor processing.</li>
+
+        <li><strong>DC motors and encoders:</strong>
+        Provide motion and wheel velocity feedback.</li>
+
+        <li><strong>Reflectance line sensor array:</strong>
+        Detects the position of the black line relative
+        to the robot.</li>
+
+        <li><strong>Inertial measurement unit (IMU):</strong>
+        Provides heading measurements for turns
+        and navigation.</li>
+
+        <li><strong>Left and right bumper switch
+        assemblies:</strong> Detect physical contact
+        with obstacles and track boundaries.</li>
     </ul>
+
 </section>
 
+
 <section id="implementation">
+
     <h2>Theory and Implementation</h2>
-    
+
     <h3>Motor Speed Control</h3>
-    <p>Romi uses closed-loop motor speed control to regulate
-    the angular velocities of the left and right wheels.
-    Encoders provide velocity feedback, which is compared
-    with the requested wheel speed to calculate the
-    velocity error.</p>
+
+    <p>Romi uses closed-loop motor speed control
+    to regulate the angular velocities of the left
+    and right wheels. Encoders provide velocity
+    feedback, which is compared with the requested
+    wheel speed to calculate the velocity error.</p>
 
     <div class="equation">
         e = &omega;<sub>desired</sub> -
-            &omega;<sub>measured</sub>
+        &omega;<sub>measured</sub>
     </div>
+
+    <p>During continuous navigation, a proportional
+    controller calculates the requested motor
+    voltage using the velocity error and
+    proportional gain.</p>
 
     <div class="equation">
         V<sub>m</sub> = K<sub>p</sub>e
     </div>
 
-    <p>The requested motor voltage is limited by the battery
-    supply voltage and converted into a PWM duty cycle.
-    The proportional controller updates every 20 ms during
-    continuous navigation. PI control was also implemented
-    for experimental motor testing.</p>
+    <p>The requested motor voltage is limited by
+    the configured supply voltage and converted
+    into a PWM effort command.</p>
 
     <div class="equation">
-        D = (V<sub>m</sub> / V<sub>battery</sub>) &times; 100%
+        D = (V<sub>m</sub> /
+        V<sub>battery</sub>) &times; 100%
     </div>
+
+    <p>The motor task targets a control update
+    interval of 20 ms during continuous navigation.
+    Proportional-integral (PI) control was also
+    implemented for experimental motor testing.</p>
 
 
     <h3>Line Following</h3>
 
-    <p>A 13-channel infrared reflectance sensor array
-    determines the position of the black line relative
-    to the center of Romi. Ten readings from each sensor
-    are averaged and normalized using recorded black
-    and white calibration values.</p>
+    <p>A 13-channel infrared reflectance sensor
+    array determines the position of the black
+    line relative to the center of Romi. Ten
+    readings from each sensor are averaged and
+    normalized using recorded black and white
+    calibration values.</p>
 
     <div class="equation">
         w<sub>i</sub> =
@@ -434,8 +523,11 @@ footer {
         (S<sub>black,i</sub> - S<sub>white,i</sub>)
     </div>
 
-    <p>A weighted centroid calculation estimates the
-    lateral displacement of the line.</p>
+    <p>Normalized sensor readings are limited
+    between zero and one. A weighted centroid
+    calculation estimates the lateral displacement
+    of the detected line from the center of the
+    sensor array.</p>
 
     <div class="equation">
         x<sub>c</sub> =
@@ -443,20 +535,27 @@ footer {
         &Sigma;w<sub>i</sub>
     </div>
 
-    <p>The proportional steering correction is limited to
-    70% of the base wheel speed and filtered to reduce
-    sudden steering changes.</p>
+    <p>The centroid is multiplied by the
+    line-following proportional gain to determine
+    the steering correction.</p>
 
     <div class="equation">
         C = K<sub>p,line</sub>x<sub>c</sub>
     </div>
 
+    <p>The correction is limited to 70% of the
+    base wheel speed and filtered to reduce
+    sudden changes in steering.</p>
+
     <div class="equation">
-        C<sub>f</sub> = 0.7C<sub>f,previous</sub> + 0.3C
+        C<sub>f</sub> =
+        0.7C<sub>f,previous</sub> + 0.3C
     </div>
 
-    <p>The filtered correction is used to calculate individual
-    wheel-speed requests.</p>
+    <p>The filtered correction is used to calculate
+    individual wheel-speed requests. Differences
+    between the left and right wheel speeds allow
+    Romi to steer toward the detected line.</p>
 
     <div class="equation">
         &omega;<sub>L</sub> =
@@ -466,33 +565,43 @@ footer {
         &omega;<sub>base</sub> + C<sub>f</sub>
     </div>
 
-    <pre><code>correction = kp * self.centroid
+    <h4>Steering Correction Implementation</h4>
 
-    max_correction = 0.7 * base
+<pre><code># Calculate steering correction
+correction = kp * self.centroid
 
-    correction = max(-max_correction,
-                     min(max_correction, correction))
+# Limit excessive steering
+max_correction = 0.7 * base
+correction = max(-max_correction,
+                 min(max_correction, correction))
 
-    self.filtered_correction = (
-        0.7 * self.filtered_correction
-        + 0.3 * correction
-    )
+# Smooth steering correction
+self.filtered_correction = (
+    0.7 * self.filtered_correction
+    + 0.3 * correction
+)
 
-    left_rad = base - self.filtered_correction
-    right_rad = base + self.filtered_correction</code></pre>
+# Calculate wheel-speed requests
+left_rad = base - self.filtered_correction
+right_rad = base + self.filtered_correction
 
-    <p>The proportional gain and steering correction were
-    adjusted during testing to improve stability and
-    reduce side-to-side oscillation.</p>
+# Update motor setpoints
+self.left_velocity.put(left_rad)
+self.right_velocity.put(right_rad)</code></pre>
+
+    <p>The proportional gain and steering correction
+    were adjusted during testing to improve
+    stability and reduce side-to-side oscillation.</p>
 
 
     <h3>Heading and Position Estimation</h3>
 
-    <p>Romi uses IMU measurements to monitor changes in
-    heading during lane changes, pivot turns, and loop
-    navigation. A reference heading is recorded at the
-    beginning of each maneuver, allowing the robot to
-    monitor its angular displacement.</p>
+    <p>Romi uses IMU measurements to monitor
+    changes in heading during lane changes,
+    pivot turns, and loop navigation. A reference
+    heading is recorded at the beginning of a
+    maneuver to determine the relative angular
+    displacement.</p>
 
     <div class="equation">
         &Delta;&psi; =
@@ -500,8 +609,13 @@ footer {
         &psi;<sub>initial</sub>
     </div>
 
-    <p>Wheel encoder measurements estimate angular
-    displacement and linear travel distance.</p>
+    <p>Heading differences are interpreted with
+    consideration of the angular wraparound
+    at a full revolution.</p>
+
+    <p>Wheel encoder measurements are used to
+    estimate wheel angular displacement and
+    linear travel distance.</p>
 
     <div class="equation">
         &Delta;&theta; =
@@ -510,138 +624,205 @@ footer {
         d = r&Delta;&theta;
     </div>
 
-    <p>The average displacement of both wheels is used
-    to estimate Romi's travel distance during
-    encoder-based maneuvers.</p>
+    <ul>
+        <li>&Delta;N: Change in encoder counts</li>
+        <li>N<sub>rev</sub>: Encoder counts per
+        wheel revolution</li>
+        <li>r: Wheel radius (m)</li>
+        <li>&Delta;&theta;: Wheel angular
+        displacement (rad)</li>
+        <li>d: Wheel travel distance (m)</li>
+    </ul>
+
+    <p>The average displacement of both wheels
+    is used to estimate Romi's travel distance
+    during encoder-based maneuvers.</p>
 
     <div class="equation">
-        d<sub>Romi</sub> = (d<sub>L</sub> + d<sub>R</sub>) / 2
+        d<sub>Romi</sub> =
+        (d<sub>L</sub> + d<sub>R</sub>) / 2
     </div>
 
-    <p>During loop navigation, accumulated heading changes
-    are used to identify completion of approximately
-    one full revolution. Encoder-based motion is then
-    requested to cross the gap before line following resumes.
-    </p>
+    <p>The loop-navigation algorithm accumulates
+    heading changes while Romi follows the line.
+    A total rotation of at least 350 degrees and
+    a heading within 5 degrees of the original
+    orientation indicate that the loop completion
+    conditions have been satisfied.</p>
 
+    <p>Upon detecting loop completion, the algorithm
+    requests an encoder-based forward movement
+    of 0.2 m to cross the gap before resuming
+    line following.</p>
 
-    <h3>Motor Speed Control</h3>
-    <p>Controller description and equations.</p>
-
-    <h3>Line Following</h3>
-    <p>Line detection, steering, and wheel-speed
-    commands.</p>
-
-    <h3>Heading and Position Estimation</h3>
-    <p>Sensor feedback and navigation methods.</p>
 
     <h3>Task Diagram and State Transitions</h3>
-    <p>Final task diagrams, state transitions,
-    and relevant code excerpts.</p>
+
+    <p>The software is organized into individual
+    tasks responsible for navigation, sensor
+    processing, heading-based motion, and motor
+    speed regulation. Shared variables communicate
+    commands and completion conditions between
+    tasks.</p>
+
+    <!-- Insert the final task interaction and
+         state-transition diagrams here. -->
+
 
     <h3>Code Structure</h3>
+
     <h4>TaskTrack</h4>
-    <p>TaskTrack manages the overall navigation sequence.
-    It initiates lane changes, enables line following,
-    sets encoder-based travel distances, and commands
-    pivot angles. State and substate transitions occur
-    when the corresponding maneuver's completion
+
+    <p>TaskTrack manages the overall navigation
+    sequence. It initiates lane changes, enables
+    line following, sets encoder-based travel
+    distances, and commands pivot angles.
+    State and substate transitions occur when
+    the corresponding maneuver completion
     conditions are satisfied.</p>
-    
+
     <h4>TaskLine</h4>
+
     <p>TaskLine manages line following using feedback
-    from the reflectance sensor array. Control returns
-    to TaskTrack when the maneuver's completion
-    condition is reached.</p>
+    from the reflectance sensor array. Sensor
+    measurements are processed to calculate steering
+    corrections and provide left and right
+    wheel-speed requests.</p>
 
     <h4>TaskIMU</h4>
-    <p>TaskIMU manages heading-based maneuvers, including
-    lane changes, in-place pivot turns, and loop
-    navigation. Encoder-based motion is also managed
-    within this task.</p>
+
+    <p>TaskIMU manages heading-based maneuvers,
+    including lane changes, in-place pivot turns,
+    and loop navigation. Encoder-based motion
+    is also managed within this task.</p>
 
     <h4>TaskMotor</h4>
-    <p>TaskMotor regulates wheel speeds using proportional
-    and integral (PI) feedback control to reduce the
-    difference between commanded and measured motor
-    speeds.</p>
+
+    <p>TaskMotor regulates wheel speeds using
+    closed-loop feedback control. Proportional
+    control is used during continuous navigation,
+    while proportional and PI control modes are
+    available for experimental motor testing.</p>
+
+    <h4>TaskUser</h4>
+
+    <p>TaskUser provides a user interface for
+    interacting with Romi during development,
+    adjusting parameters, and testing individual
+    maneuvers.</p>
 
 </section>
 
+
 <section id="results">
+
     <h2>Experimental Results and Evidence</h2>
-    
+
     <h3>Preliminary Maneuver Testing</h3>
+
     <p>Successful lane changes and line following
     were demonstrated during preliminary testing.
     These maneuvers provided a foundation for
     integrating more complex checkpoint navigation
     and sensor-based state transitions.</p>
 
-    
+
     <h3>Line-Following Performance and Tuning</h3>
 
-    <p>Throughout development, line following presented
-    recurring challenges. Romi frequently oscillated from
-    side to side while following the black line, resulting
-    in inconsistent steering and unstable motion.
-    Adjustments to the proportional gain and steering
-    correction were made through repeated testing to
-    reduce excessive oscillation.</p>
+    <p>Throughout development, line following
+    presented recurring challenges. Romi frequently
+    oscillated from side to side while following
+    the black line, resulting in inconsistent
+    steering and unstable motion. Adjustments
+    to the proportional gain and steering
+    correction were made through repeated
+    testing to reduce excessive oscillation.</p>
 
-    <p>Higher steering corrections produced more aggressive
-    directional changes, while reducing the correction
-    improved the smoothness of Romi's movement. Testing
-    demonstrated the importance of balancing responsiveness
-    with stability to achieve more consistent line
-    following.</p>
+    <p>Higher steering corrections produced
+    more aggressive directional changes, while
+    reducing the correction improved the
+    smoothness of Romi's movement. Testing
+    demonstrated the importance of balancing
+    responsiveness with stability to achieve
+    more consistent line following.</p>
 
+    <!-- Insert experimental plots, calibration
+         results, and supporting figures here. -->
 
 </section>
 
+
 <section id="videos">
+
     <h2>Demonstration Videos</h2>
 
     <h3>Official Demonstration</h3>
+
     <p>Video pending.</p>
 
+    <!-- Insert official demonstration video. -->
+
     <h3>Additional Recorded Trials</h3>
+
     <p>Videos pending.</p>
+
+    <!-- Insert additional recorded trials. -->
+
 </section>
 
-<section>
+
+<section id="limitations">
+
     <h2>Design Challenges and Limitations</h2>
-    
-    <h3>Checkpoint 2-3: Line Reacquisition</h3>
+
+    <h3>Checkpoint 2–3: Line Reacquisition</h3>
 
     <p>A major anticipated challenge involved
-    reacquiring the black line after contacting the
-    wall and pushing the cup. Small errors in pivot
-    angles, reverse travel distances, or initial
-    alignment could position Romi outside the
-    detection range of the reflectance sensor array.</p>
+    reacquiring the black line after contacting
+    the wall and pushing the cup. Small errors
+    in pivot angles, reverse travel distances,
+    or initial alignment could position Romi
+    outside the detection range of the
+    reflectance sensor array.</p>
 
     <p>The proposed approach involved testing
     different starting positions and adjusting
-    pivot angles and encoder-based travel distances.
-    The maneuver required coordination between
-    line sensing, IMU heading feedback, encoder
-    measurements, and bumper activation.</p>
+    pivot angles and encoder-based travel
+    distances. The maneuver required coordination
+    between line sensing, IMU heading feedback,
+    encoder measurements, and bumper activation.</p>
+
+    <h3>Hardware and Communication Issues</h3>
+
+    <p>Intermittent USB connection issues with
+    the Nucleo microcontroller complicated
+    firmware testing and development. Battery
+    replacements, alternative USB cables,
+    different computers, and microcontroller
+    resets were attempted during troubleshooting.</p>
+
+    <p>The underlying cause of the intermittent
+    connection was not confirmed at the time
+    of troubleshooting.</p>
 
 </section>
 
-<section>
+
+<section id="conclusion">
+
     <h2>Conclusion</h2>
+
     <p>Final project accomplishments and potential
-    improvements.</p>
+    improvements will be documented following
+    the final demonstration.</p>
+
 </section>
 
 </main>
 
 <footer>
-    ME 4305 | Fall 2026 | Katherine Jaimes
+    ME 4305 | Mechatronics II | Fall 2026 | Katherine Jaimes
 </footer>
-    
 
 </body>
 </html>

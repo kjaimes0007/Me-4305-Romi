@@ -852,6 +852,90 @@ self.right_velocity.put(right_rad)</code></pre>
     integrating more complex checkpoint navigation
     and sensor-based state transitions.</p>
 
+    <h3>Motor Characterization</h3>
+
+<p>During Lab 0x02, motor characterization was performed by 
+measuring the steady-state encoder velocity at different 
+applied voltages. The experimental results demonstrated an 
+approximately linear relationship between voltage and motor 
+speed, with an R² value of 0.9802. These results provided a 
+foundation for the development of the closed-loop motor 
+speed controller.</p>
+
+<img src="images/romi_motor_characterization.png"
+     alt="Motor characterization experimental results"
+     style="width:100%; max-width:800px; display:block; 
+     margin:20px auto; border-radius:8px;">
+
+<p style="text-align:center; font-size:0.9em;">
+    Motor steady-state velocity versus applied voltage 
+    (Lab 0x02).
+</p>
+
+<h3>Line Following Performance</h3>
+
+<p>During Lab 0x06, Romi successfully completed two consecutive 
+loops around a circular track without intervention. The 
+centroid position was recorded over approximately two seconds 
+to evaluate line-following performance.</p>
+
+<img src="images/romi_centroid_test.png"
+     alt="Experimental line following centroid versus time"
+     style="width:100%; max-width:800px; display:block; 
+     margin:20px auto; border-radius:8px;">
+
+<p style="text-align:center; font-size:0.9em;">
+    Experimental centroid position versus time during 
+    circular track testing (Lab 0x06).
+</p>
+
+<p>The dashed red line represents the center of the sensor 
+array. Although Romi successfully followed the line, the 
+centroid deviated further from the center toward the end 
+of the recorded interval, indicating that further tuning 
+was necessary to improve tracking accuracy.</p>
+
+<h3>Preliminary Controller Settings</h3>
+
+<p>The following settings were used during the circular 
+track experiment in Lab 0x06 and do not necessarily 
+represent the final project configuration.</p>
+
+<table style="width:100%; border-collapse:collapse; 
+margin:20px 0; text-align:left;">
+
+    <thead>
+        <tr style="background:#405548; color:white;">
+            <th style="padding:12px;">Parameter</th>
+            <th style="padding:12px;">Value</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr style="background:#edf1eb;">
+            <td style="padding:12px;">Motor proportional gain</td>
+            <td style="padding:12px;">0.0075</td>
+        </tr>
+        <tr>
+            <td style="padding:12px;">Line-following proportional gain</td>
+            <td style="padding:12px;">0.2 (rad/s)/mm</td>
+        </tr>
+        <tr style="background:#edf1eb;">
+            <td style="padding:12px;">Base wheel speed</td>
+            <td style="padding:12px;">8 rad/s</td>
+        </tr>
+        <tr>
+            <td style="padding:12px;">Motor task period</td>
+            <td style="padding:12px;">10 ms</td>
+        </tr>
+        <tr style="background:#edf1eb;">
+            <td style="padding:12px;">Line-following task period</td>
+            <td style="padding:12px;">20 ms</td>
+        </tr>
+    </tbody>
+
+</table>
+
 
     <h3>Line-Following Performance and Tuning</h3>
 

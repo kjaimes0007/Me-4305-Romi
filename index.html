@@ -792,18 +792,25 @@ self.right_velocity.put(right_rad)</code></pre>
     between line sensing, IMU heading feedback,
     encoder measurements, and bumper activation.</p>
 
-    <h3>Hardware and Communication Issues</h3>
+    <h2>Design Challenges and Limitations</h2>
 
-    <p>Intermittent USB connection issues with
-    the Nucleo microcontroller complicated
-    firmware testing and development. Battery
-    replacements, alternative USB cables,
-    different computers, and microcontroller
-    resets were attempted during troubleshooting.</p>
+    <h3>Line-Following Stability</h3>
 
-    <p>The underlying cause of the intermittent
-    connection was not confirmed at the time
-    of troubleshooting.</p>
+    <p>One of the most consistent challenges throughout
+    development was achieving stable and reliable line
+    following. Romi frequently oscillated from side to
+    side while following the black line and occasionally
+    lost the line during navigation.</p>
+
+    <p>Repeated testing was performed to adjust the
+    proportional gain and steering correction. A correction
+    limit and smoothing filter were implemented to reduce
+    excessive steering and improve the consistency of
+    Romi's movement.</p>
+
+    <p>Although adjustments improved steering stability,
+    maintaining reliable line following throughout the
+    different sections of the track remained a challenge.</p>
 
 </section>
 

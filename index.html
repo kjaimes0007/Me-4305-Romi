@@ -156,6 +156,14 @@ footer {
     and relevant code excerpts.</p>
 
     <h3>Code Structure</h3>
+    <h4>TaskTrack</h4>
+    <p>TaskTrack manages the overall navigation sequence.
+    It initiates lane changes, enables line following,
+    sets encoder-based travel distances, and commands
+    pivot angles. State and substate transitions occur
+    when the corresponding maneuver's completion
+    conditions are satisfied.</p>
+    
     <h4>TaskLine</h4>
     <p>TaskLine manages line following using feedback
     from the reflectance sensor array. Control returns

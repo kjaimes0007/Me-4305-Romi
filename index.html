@@ -540,6 +540,17 @@ header::before {
         assemblies:</strong> Detect physical contact
         with obstacles and track boundaries.</li>
     </ul>
+    <h3>Hardware Verification</h3>
+
+<p>During initial hardware testing, the motor and encoder 
+drivers were independently tested to verify forward and 
+reverse motion, correct wheel assignments, and accurate 
+position tracking. Encoder rollover testing confirmed that 
+the accumulated position remained continuous when the 
+hardware counter transitioned between its numerical limits.
+These tests verified the basic functionality of the hardware 
+drivers before they were integrated into the overall control 
+system.</p>
 
 </section>
 
@@ -1019,6 +1030,21 @@ margin:20px 0; text-align:left;">
     <p>Although adjustments improved steering stability,
     maintaining reliable line following throughout the
     different sections of the track remained a challenge.</p>
+
+    <h3>Controller Tuning</h3>
+
+<p>During Lab 0x08, the motor proportional gain was adjusted 
+to 0.003 in an attempt to improve motor performance. However, 
+this adjustment resulted in jerkier movement and poorer 
+line-following behavior. Throughout subsequent testing, 
+adjustments were made to the proportional gains, base wheel 
+speed, and steering correction in an effort to improve 
+Romi's stability and reduce side-to-side oscillation.</p>
+
+<p>These challenges demonstrated the importance of tuning 
+the motor speed and line-following controllers together, 
+since changes to one controller can affect the performance 
+of the overall system.</p>
 
 </section>
 

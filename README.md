@@ -1,5 +1,3 @@
-# Me-4305-Romi.github.io
-
 # ME 4305 – Autonomous Romi Robot
 
 Mechatronics II | Fall 2026

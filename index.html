@@ -124,6 +124,69 @@ footer {
         in-place pivot turn, or line following. Romi will move to the next maneuver once 
         one is completed, when the black line is found or lost, or when the bump sensor is 
         activated.</p>
+    
+<section id="strategy">
+    <h2>Track Navigation Strategy</h2>
+
+    <p>Romi's navigation strategy divides the track
+    into individual maneuvers consisting of line
+    following, lane changes, encoder-based motion,
+    and in-place pivot turns.</p>
+
+    <h3>Checkpoint Navigation Plan</h3>
+
+    <table style="width:100%; border-collapse:collapse;"
+           border="1" cellpadding="10">
+        <tr style="background:#17324d; color:white;">
+            <th>Checkpoints</th>
+            <th>Method of Approach</th>
+        </tr>
+        <tr>
+            <td>CP 0-1</td>
+            <td>Line Following, Lane Change</td>
+        </tr>
+        <tr>
+            <td>CP 1-2</td>
+            <td>Line Following</td>
+        </tr>
+        <tr>
+            <td>CP 2-3</td>
+            <td>Line Following, IMU, Encoders,
+                Bumper Sensors</td>
+        </tr>
+        <tr>
+            <td>CP 3-4</td>
+            <td>Line Following, IMU</td>
+        </tr>
+        <tr>
+            <td>CP 4-5</td>
+            <td>Line Following, IMU, Encoders</td>
+        </tr>
+        <tr>
+            <td>CP 5-6</td>
+            <td>Line Following</td>
+        </tr>
+        <tr>
+            <td>CP 6-7</td>
+            <td>Line Following</td>
+        </tr>
+        <tr>
+            <td>CP 7-8</td>
+            <td>Encoder-Based Motion</td>
+        </tr>
+    </table>
+
+    <h3>Maneuver Transition Conditions</h3>
+    <p>Transitions between maneuvers are governed
+    by the following planned completion conditions:</p>
+
+    <ul>
+        <li>Detection of an entirely black surface</li>
+        <li>Detection of an entirely white surface</li>
+        <li>Specified IMU heading reached</li>
+        <li>Required encoder count reached</li>
+        <li>Button or bumper sensor activation</li>
+    </ul>
 </section>
 
 <section id="hardware">

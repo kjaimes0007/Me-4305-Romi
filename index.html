@@ -664,6 +664,23 @@ self.right_velocity.put(right_rad)</code></pre>
     speed regulation. Shared variables communicate
     commands and completion conditions between
     tasks.</p>
+    
+    <figure>
+    <img src="images/tasktrack_state_diagram (1).png"
+         alt="TaskTrack State Transition Diagram"
+         style="width:100%; max-width:1000px;">
+
+    <figcaption>
+        Figure 4. TaskTrack finite-state machine,
+        maneuver sequence, and transition conditions.
+    </figcaption>
+    </figure>
+
+    <p>The TaskTrack finite-state machine coordinates
+    the navigation sequence using sensor feedback and
+    maneuver completion conditions. Alternative
+    transitions allow individual maneuver testing
+    and termination when failure conditions are detected.</p>
 
     <!-- Insert the final task interaction and
          state-transition diagrams here. -->

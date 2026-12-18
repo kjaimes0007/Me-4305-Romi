@@ -239,6 +239,17 @@ footer {
     td, th {
         padding: 8px;
     }
+
+    .equation {
+    background: #f0f3ed;
+    border-left: 3px solid #354e40;
+    padding: 16px;
+    margin: 18px 0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #354e40;
+}
 }
 </style>
 
@@ -381,6 +392,138 @@ footer {
 
 <section id="implementation">
     <h2>Theory and Implementation</h2>
+    
+    <h3>Motor Speed Control</h3>
+    <p>Romi uses closed-loop motor speed control to regulate
+    the angular velocities of the left and right wheels.
+    Encoders provide velocity feedback, which is compared
+    with the requested wheel speed to calculate the
+    velocity error.</p>
+
+    <div class="equation">
+        e = &omega;<sub>desired</sub> -
+            &omega;<sub>measured</sub>
+    </div>
+
+    <div class="equation">
+        V<sub>m</sub> = K<sub>p</sub>e
+    </div>
+
+    <p>The requested motor voltage is limited by the battery
+    supply voltage and converted into a PWM duty cycle.
+    The proportional controller updates every 20 ms during
+    continuous navigation. PI control was also implemented
+    for experimental motor testing.</p>
+
+    <div class="equation">
+        D = (V<sub>m</sub> / V<sub>battery</sub>) &times; 100%
+    </div>
+
+
+    <h3>Line Following</h3>
+
+    <p>A 13-channel infrared reflectance sensor array
+    determines the position of the black line relative
+    to the center of Romi. Ten readings from each sensor
+    are averaged and normalized using recorded black
+    and white calibration values.</p>
+
+    <div class="equation">
+        w<sub>i</sub> =
+        (S<sub>i</sub> - S<sub>white,i</sub>) /
+        (S<sub>black,i</sub> - S<sub>white,i</sub>)
+    </div>
+
+    <p>A weighted centroid calculation estimates the
+    lateral displacement of the line.</p>
+
+    <div class="equation">
+        x<sub>c</sub> =
+        &Sigma;(x<sub>i</sub>w<sub>i</sub>) /
+        &Sigma;w<sub>i</sub>
+    </div>
+
+    <p>The proportional steering correction is limited to
+    70% of the base wheel speed and filtered to reduce
+    sudden steering changes.</p>
+
+    <div class="equation">
+        C = K<sub>p,line</sub>x<sub>c</sub>
+    </div>
+
+    <div class="equation">
+        C<sub>f</sub> = 0.7C<sub>f,previous</sub> + 0.3C
+    </div>
+
+    <p>The filtered correction is used to calculate individual
+    wheel-speed requests.</p>
+
+    <div class="equation">
+        &omega;<sub>L</sub> =
+        &omega;<sub>base</sub> - C<sub>f</sub>
+        <br>
+        &omega;<sub>R</sub> =
+        &omega;<sub>base</sub> + C<sub>f</sub>
+    </div>
+
+    <pre><code>correction = kp * self.centroid
+
+    max_correction = 0.7 * base
+
+    correction = max(-max_correction,
+                     min(max_correction, correction))
+
+    self.filtered_correction = (
+        0.7 * self.filtered_correction
+        + 0.3 * correction
+    )
+
+    left_rad = base - self.filtered_correction
+    right_rad = base + self.filtered_correction</code></pre>
+
+    <p>The proportional gain and steering correction were
+    adjusted during testing to improve stability and
+    reduce side-to-side oscillation.</p>
+
+
+    <h3>Heading and Position Estimation</h3>
+
+    <p>Romi uses IMU measurements to monitor changes in
+    heading during lane changes, pivot turns, and loop
+    navigation. A reference heading is recorded at the
+    beginning of each maneuver, allowing the robot to
+    monitor its angular displacement.</p>
+
+    <div class="equation">
+        &Delta;&psi; =
+        &psi;<sub>current</sub> -
+        &psi;<sub>initial</sub>
+    </div>
+
+    <p>Wheel encoder measurements estimate angular
+    displacement and linear travel distance.</p>
+
+    <div class="equation">
+        &Delta;&theta; =
+        2&pi;&Delta;N / N<sub>rev</sub>
+        <br>
+        d = r&Delta;&theta;
+    </div>
+
+    <p>The average displacement of both wheels is used
+    to estimate Romi's travel distance during
+    encoder-based maneuvers.</p>
+
+    <div class="equation">
+        d<sub>Romi</sub> = (d<sub>L</sub> + d<sub>R</sub>) / 2
+    </div>
+
+    <p>During loop navigation, accumulated heading changes
+    are used to identify completion of approximately
+    one full revolution. Encoder-based motion is then
+    requested to cross the gap before line following resumes.
+    </p>
+
 
     <h3>Motor Speed Control</h3>
     <p>Controller description and equations.</p>
